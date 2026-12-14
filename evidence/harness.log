@@ -1,0 +1,10 @@
+leaves=8 root_sha256=257e741cd679c539c1792b8bed01bfd49919eae28849b8b036c87a7f1a035f61
+case=valid leaf=3 result=ACCEPT
+case=tampered-leaf result=REJECT tampered
+case=missing-node proof_len=2 result=REJECT missing-node
+case=root-mismatch result=REJECT root-mismatch
+result case=missing-node final=REJECT missing-node expected=REJECT missing-node
+result case=root-mismatch final=REJECT root-mismatch expected=REJECT root-mismatch
+result case=tampered-leaf final=REJECT tampered expected=REJECT tampered
+result case=valid final=ACCEPT expected=ACCEPT
+harness=PASS
